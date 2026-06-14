@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>점프 킹</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ui">
+    <div id="title-bar">
+      <h1>점프 킹</h1>
+      <div id="stats">
+        <span id="height-display">높이: 0m</span>
+        <span id="best-display">최고: 0m</span>
+      </div>
+    </div>
+    <div id="controls-hint">
+      <kbd>A</kbd>/<kbd>D</kbd> 방향 · <kbd>Space</kbd> 홀드 후 점프 · <kbd>R</kbd> 재시작
+    </div>
+  </div>
+  <canvas id="game"></canvas>
+  <div id="overlay" class="hidden">
+    <div id="overlay-content">
+      <h2 id="overlay-title">추락!</h2>
+      <p id="overlay-msg">다시 도전해보세요</p>
+      <button id="retry-btn">다시 시작 (R)</button>
+    </div>
+  </div>
+  <div id="win-overlay" class="hidden">
+    <div id="overlay-content win">
+      <h2>정상 도달!</h2>
+      <p>축하합니다! 왕좌에 올랐습니다!</p>
+      <button id="win-retry-btn">다시 플레이</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

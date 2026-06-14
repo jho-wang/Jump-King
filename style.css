@@ -1,0 +1,149 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a12;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  user-select: none;
+}
+
+#game {
+  display: block;
+  border: 2px solid #2a2a3a;
+  border-radius: 4px;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+
+#ui {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+  padding: 16px 24px;
+}
+
+#title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+#title-bar h1 {
+  color: #f0c040;
+  font-size: 1.4rem;
+  text-shadow: 0 2px 8px rgba(240, 192, 64, 0.4);
+  letter-spacing: 2px;
+}
+
+#stats {
+  display: flex;
+  gap: 20px;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+#stats span {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+
+#controls-hint {
+  text-align: center;
+  margin-top: 8px;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+#controls-hint kbd {
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 3px;
+  padding: 1px 6px;
+  color: #aaa;
+  font-family: inherit;
+}
+
+#overlay, #win-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+#overlay.hidden, #win-overlay.hidden {
+  display: none;
+}
+
+#overlay-content {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 2px solid #f0c040;
+  border-radius: 12px;
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(240, 192, 64, 0.2);
+}
+
+#overlay-content.win {
+  border-color: #40f0a0;
+  box-shadow: 0 0 40px rgba(64, 240, 160, 0.3);
+}
+
+#overlay-content h2 {
+  color: #f0c040;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+#overlay-content.win h2 {
+  color: #40f0a0;
+}
+
+#overlay-content p {
+  color: #aaa;
+  margin-bottom: 24px;
+}
+
+#overlay-content button, #win-overlay button {
+  background: #f0c040;
+  color: #111;
+  border: none;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: all;
+  transition: transform 0.1s, background 0.1s;
+}
+
+#overlay-content button:hover {
+  background: #ffd060;
+  transform: scale(1.05);
+}
+
+#win-overlay button {
+  background: #40f0a0;
+}
+
+#win-overlay button:hover {
+  background: #60ffb0;
+}
